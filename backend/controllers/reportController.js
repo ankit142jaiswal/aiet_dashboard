@@ -227,7 +227,7 @@ exports.getExecutiveReport = async (req, res, next) => {
       {
         $lookup: { from: 'users', localField: '_id', foreignField: '_id', as: 'fo' },
       },
-      { $unwind: { path: '$fo', preserveNullAndEmpty: true } },
+      { $unwind: { path: '$fo', preserveNullAndEmptyArrays: true } },
       {
         $project: {
           fieldOfficerId: '$_id',

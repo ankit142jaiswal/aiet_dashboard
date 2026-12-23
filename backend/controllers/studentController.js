@@ -191,7 +191,7 @@ exports.getStudentDashboard = async (req, res, next) => {
           },
         },
         { $lookup: { from: 'users', localField: '_id', foreignField: '_id', as: 'pro' } },
-        { $unwind: { path: '$pro', preserveNullAndEmpty: true } },
+        { $unwind: { path: '$pro', preserveNullAndEmptyArrays: true } },
         { $project: { proId: '$_id', name: '$pro.name', total: 1, enrolled: 1, counselled: 1, dropped: 1 } },
         { $sort: { total: -1 } },
       ]);
@@ -211,7 +211,7 @@ exports.getStudentDashboard = async (req, res, next) => {
           },
         },
         { $lookup: { from: 'users', localField: '_id', foreignField: '_id', as: 'fo' } },
-        { $unwind: { path: '$fo', preserveNullAndEmpty: true } },
+        { $unwind: { path: '$fo', preserveNullAndEmptyArrays: true } },
         { $project: { foId: '$_id', name: { $ifNull: ['$fo.name', 'Direct / Walk-in'] }, total: 1, enrolled: 1, counselled: 1, walkIn: 1 } },
         { $sort: { total: -1 } },
       ]);
